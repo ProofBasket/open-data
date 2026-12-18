@@ -48,6 +48,8 @@ Rules that keep this honest:
 
 ## 3. Order of offers on a store page
 
+See it on any store page, e.g. [all UK stores](https://proofbasket.com/en/gb/stores/) · [all US stores](https://proofbasket.com/en/us/stores/).
+
 The first card ("Start here") shows the offer most shoppers can use. Offers are ordered by a score built only from
 facts that matter to a shopper:
 
@@ -83,10 +85,14 @@ Common rules:
 
 ### 4.1 Savings calculator (your basket, the store's current offers)
 
+Live: [UK](https://proofbasket.com/en/gb/tools/cart-optimizer/) · [US](https://proofbasket.com/en/us/tools/cart-optimizer/)
+
 Enter the basket total and delivery fee; for each current offer the calculator shows the total you would pay, which
 options apply, which may apply, and which do not (and why), plus the no-code total.
 
 ### 4.2 Discount code or free delivery
+
+Live: [UK](https://proofbasket.com/en/gb/tools/code-or-free-delivery/) · [US](https://proofbasket.com/en/us/tools/code-or-free-delivery/)
 
 A free-delivery offer is worth exactly the delivery fee it removes. On a small basket it often beats a percentage
 code; on a larger basket the percentage wins. When the store's own free-delivery minimum is checked **after** the
@@ -94,10 +100,14 @@ discount, a code can drop the basket under that minimum and bring the delivery f
 
 ### 4.3 Free-delivery threshold
 
+Live: [UK](https://proofbasket.com/en/gb/tools/free-delivery-threshold/) · [US](https://proofbasket.com/en/us/tools/free-delivery-threshold/)
+
 If the store gives free delivery above a minimum, the calculator checks whether a code keeps you above it. If it is
 not stated whether the minimum is checked before or after the discount, both outcomes are shown as a range.
 
 ### 4.4 Percentage off vs fixed amount off
+
+Live: [UK](https://proofbasket.com/en/gb/tools/percent-vs-fixed-discount/) · [US](https://proofbasket.com/en/us/tools/percent-vs-fixed-discount/)
 
 A percentage beats a fixed amount once the basket is larger than *fixed ÷ percentage* (for example £10 off beats
 15% off below £66.67). Minimum-spend conditions are applied before comparing.

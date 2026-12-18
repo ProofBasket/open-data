@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-18
+
+- Every calculator and the offer-ordering section now link to the live pages on proofbasket.com (UK and US).
+
 ## 1.0.0 — 2026-12-18
 
 First public version of the methodology as applied on proofbasket.com:
