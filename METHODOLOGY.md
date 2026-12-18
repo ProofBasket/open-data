@@ -1,0 +1,111 @@
+# ProofBasket methodology
+
+How [ProofBasket](https://proofbasket.com) chooses which discount codes to show, how it orders them, and how its
+basket calculators work. This document describes the rules the live site applies; it changes in the same work
+that changes a rule (see [CHANGELOG.md](CHANGELOG.md)).
+
+ProofBasket covers online stores in the United Kingdom (GBP) and the United States (USD).
+
+## 1. Where offers come from
+
+- **Only official affiliate-network feeds.** Offers come from the APIs of the affiliate networks the site works
+  with (Awin, Admitad). Nothing is scraped from stores or copied from other coupon sites.
+- **Only programmes whose terms allow coupon sites.** Each store programme's terms are read before anything from
+  it is published. A programme nobody has reviewed yet publishes nothing (deny by default).
+- **Only codes issued to this site.** Codes made for another publisher (another coupon site, a cashback service,
+  an influencer channel) are never shown, even when the network does not mark them exclusive.
+- **Only offers written for shoppers, in English.** Network notes addressed to publishers ("earn up to 30%
+  commission") and landing pages in other languages are dropped.
+- **Expired offers are removed.** Start and end dates are shown when the network supplies them.
+- **Commission never affects what is shown or in what order** (section 3).
+
+## 2. Codes are not tested at checkout
+
+ProofBasket does **not** test codes at a store's checkout. Every offer is labelled *Official partner offer ·
+Checkout not tested*. A code supplied by the network can still fail for a particular basket because of conditions
+the store did not publish. The site never claims a code "works" or shows a success rate.
+
+### Reading the conditions
+
+Conditions are read from the offer's own text (title, description, terms):
+
+| Condition | How it is read |
+|---|---|
+| Discount | a percentage ("20% off"), a fixed amount ("£10 off"), free delivery, or "up to X%" |
+| Minimum spend | "on orders over £50", "min. spend $75" |
+| Who can use it | new customers only / all customers / not stated |
+| Scope | whole store, a category, or specific products |
+| Sale items | excluded or not stated |
+
+Rules that keep this honest:
+
+- **Unknown is not "no restriction".** A condition the offer does not state stays *unknown*; such an offer is shown
+  as "may apply" and is never picked as the winner of a calculation.
+- **A percentage is a discount only when it says so.** "100% cotton", "100% satisfaction guarantee" or "11%
+  commission" are not discounts; a literal 100% counts only as "100% off".
+- **"Up to X%"** cannot be computed for a basket and is never ranked above an exact discount.
+- **Money** is handled in whole minor units (pence, cents) and percentages in basis points, so totals do not drift.
+
+## 3. Order of offers on a store page
+
+The first card ("Start here") shows the offer most shoppers can use. Offers are ordered by a score built only from
+facts that matter to a shopper:
+
+| Fact | Effect |
+|---|---|
+| Has a code to copy | + |
+| Open to all customers | ++ (not stated: +) |
+| Exact percentage off | + up to the size of the discount (capped) |
+| Exact fixed amount off | ++ |
+| Free delivery | + |
+| "Up to X%" | small + |
+| Whole store (sitewide) | ++ |
+| Only some products or one category | − |
+| Minimum spend required | small − |
+
+Ties are broken by the newer offer first, then a stable identifier, so the order is the same every time.
+**There is no weight for commission or for having a partner link.**
+
+A visitor can switch the first card between *First order*, *Returning* and *Not sure*; offers for the other group
+are listed separately rather than hidden.
+
+## 4. Basket calculators
+
+The calculators answer one question: **what will I actually pay for this basket?**
+
+Common rules:
+
+1. Every option is compared with **paying without any code** on the same basket.
+2. Only known conditions are applied. No free delivery, new-customer status, tax treatment or stacking of several
+   codes is assumed; one code per order by default.
+3. Non-cash benefits (gifts, buy-one-get-one, cashback, trials) are not subtracted as instant savings.
+4. If a required condition is unknown, the result is a **range**, not a winner.
+
+### 4.1 Savings calculator (your basket, the store's current offers)
+
+Enter the basket total and delivery fee; for each current offer the calculator shows the total you would pay, which
+options apply, which may apply, and which do not (and why), plus the no-code total.
+
+### 4.2 Discount code or free delivery
+
+A free-delivery offer is worth exactly the delivery fee it removes. On a small basket it often beats a percentage
+code; on a larger basket the percentage wins. When the store's own free-delivery minimum is checked **after** the
+discount, a code can drop the basket under that minimum and bring the delivery fee back.
+
+### 4.3 Free-delivery threshold
+
+If the store gives free delivery above a minimum, the calculator checks whether a code keeps you above it. If it is
+not stated whether the minimum is checked before or after the discount, both outcomes are shown as a range.
+
+### 4.4 Percentage off vs fixed amount off
+
+A percentage beats a fixed amount once the basket is larger than *fixed ÷ percentage* (for example £10 off beats
+15% off below £66.67). Minimum-spend conditions are applied before comparing.
+
+Worked synthetic examples for every calculator are in [`examples/`](examples/). They are produced by the same engine
+the site uses.
+
+## 5. What this repository does not contain
+
+No offers, codes, store data or tracking links from affiliate networks, and no source code. Network data stays on
+the site under each network's terms; this repository documents the method.

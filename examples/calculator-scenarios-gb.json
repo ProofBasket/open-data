@@ -1,0 +1,334 @@
+{
+  "note": "Synthetic baskets computed by the ProofBasket calculator engine. Not real offers.",
+  "market": "GB",
+  "currency": "GBP",
+  "examples": [
+    {
+      "calculator": "code-or-free-delivery",
+      "question": "Discount code or free delivery — which saves more?",
+      "scenarios": [
+        {
+          "title": "Small basket: £45 with £4.99 delivery, 10% code vs free delivery",
+          "input": {
+            "sub": "45",
+            "ship": "4.99",
+            "thr": "",
+            "basis": "unknown",
+            "aKind": "percent",
+            "aAmt": "10",
+            "aMin": "",
+            "bOn": true,
+            "bKind": "free_shipping",
+            "bAmt": "",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£49.99",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "10% off",
+              "total": "£45.49",
+              "best": false,
+              "note": "saves £4.50"
+            },
+            {
+              "option": "Free delivery",
+              "total": "£45.00",
+              "best": true,
+              "note": "saves £4.99"
+            }
+          ],
+          "takeaway": "10% is only £4.50 here, less than the £4.99 delivery fee — free delivery wins."
+        },
+        {
+          "title": "Bigger basket: £80, free delivery from £50 anyway, 10% code vs free delivery code",
+          "input": {
+            "sub": "80",
+            "ship": "4.99",
+            "thr": "50",
+            "basis": "before",
+            "aKind": "percent",
+            "aAmt": "10",
+            "aMin": "",
+            "bOn": true,
+            "bKind": "free_shipping",
+            "bAmt": "",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£80.00",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "10% off",
+              "total": "£72.00",
+              "best": true,
+              "note": "saves £8.00"
+            },
+            {
+              "option": "Free delivery",
+              "total": "£80.00",
+              "best": false,
+              "note": "no saving"
+            }
+          ],
+          "takeaway": "The basket already qualifies for free delivery, so a free delivery code adds nothing — the 10% code wins."
+        },
+        {
+          "title": "The trap: £52 basket, free delivery from £50 checked after the discount, 10% code",
+          "input": {
+            "sub": "52",
+            "ship": "3.95",
+            "thr": "50",
+            "basis": "after",
+            "aKind": "percent",
+            "aAmt": "10",
+            "aMin": "",
+            "bOn": false,
+            "bKind": "fixed",
+            "bAmt": "",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£52.00",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "10% off",
+              "total": "£50.75",
+              "best": true,
+              "note": "saves £1.25"
+            }
+          ],
+          "takeaway": "The code takes the basket to £46.80 — under £50 — so the £3.95 fee comes back. It still saves, but only about a quarter of what the headline 10% suggests."
+        }
+      ]
+    },
+    {
+      "calculator": "free-delivery-threshold",
+      "question": "Should you add items to reach free delivery or a minimum spend?",
+      "scenarios": [
+        {
+          "title": "£42 basket, £4.99 delivery (free from £50), code “£10 off orders over £50”",
+          "input": {
+            "sub": "42",
+            "ship": "4.99",
+            "thr": "50",
+            "basis": "before",
+            "aKind": "fixed",
+            "aAmt": "10",
+            "aMin": "50",
+            "bOn": false,
+            "bKind": "fixed",
+            "bAmt": "",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£46.99",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "£10 off (min. £50)",
+              "total": "—",
+              "best": false,
+              "note": "needs £8.00 more in the basket"
+            }
+          ],
+          "takeaway": "The code doesn’t apply yet — the basket is £8 short — so today you pay £46.99 including delivery."
+        },
+        {
+          "title": "Same basket topped up by £8 to £50 (both minimums checked before the discount)",
+          "input": {
+            "sub": "50",
+            "ship": "4.99",
+            "thr": "50",
+            "basis": "before",
+            "aKind": "fixed",
+            "aAmt": "10",
+            "aMin": "50",
+            "bOn": false,
+            "bKind": "fixed",
+            "bAmt": "",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£50.00",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "£10 off (min. £50)",
+              "total": "£40.00",
+              "best": true,
+              "note": "saves £10.00"
+            }
+          ],
+          "takeaway": "With the top-up and the code you pay £40.00 — £6.99 less than the original £46.99, and you get the extra item. Without the code, the top-up alone would cost £3.01 more."
+        },
+        {
+          "title": "Same, but the store checks the free delivery minimum after the discount",
+          "input": {
+            "sub": "50",
+            "ship": "4.99",
+            "thr": "50",
+            "basis": "after",
+            "aKind": "fixed",
+            "aAmt": "10",
+            "aMin": "50",
+            "bOn": false,
+            "bKind": "fixed",
+            "bAmt": "",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£50.00",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "£10 off (min. £50)",
+              "total": "£44.99",
+              "best": true,
+              "note": "saves £5.01"
+            }
+          ],
+          "takeaway": "The code takes the basket to £40 — under the £50 free delivery minimum — so delivery comes back. You still pay £2.00 less than the original basket, but most of the gain is gone."
+        }
+      ]
+    },
+    {
+      "calculator": "percent-vs-fixed-discount",
+      "question": "Percentage or money off — which discount code is better?",
+      "scenarios": [
+        {
+          "title": "£50 basket + £3.99 delivery: 15% off vs £10 off",
+          "input": {
+            "sub": "50",
+            "ship": "3.99",
+            "thr": "",
+            "basis": "unknown",
+            "aKind": "percent",
+            "aAmt": "15",
+            "aMin": "",
+            "bOn": true,
+            "bKind": "fixed",
+            "bAmt": "10",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£53.99",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "15% off",
+              "total": "£46.49",
+              "best": false,
+              "note": "saves £7.50"
+            },
+            {
+              "option": "£10 off",
+              "total": "£43.99",
+              "best": true,
+              "note": "saves £10.00"
+            }
+          ],
+          "takeaway": "15% is £7.50 — the fixed £10 saves more below the break-even."
+        },
+        {
+          "title": "£90 basket + £3.99 delivery: 15% off vs £10 off",
+          "input": {
+            "sub": "90",
+            "ship": "3.99",
+            "thr": "",
+            "basis": "unknown",
+            "aKind": "percent",
+            "aAmt": "15",
+            "aMin": "",
+            "bOn": true,
+            "bKind": "fixed",
+            "bAmt": "10",
+            "bMin": ""
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£93.99",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "15% off",
+              "total": "£80.49",
+              "best": true,
+              "note": "saves £13.50"
+            },
+            {
+              "option": "£10 off",
+              "total": "£83.99",
+              "best": false,
+              "note": "saves £10.00"
+            }
+          ],
+          "takeaway": "Above the break-even, 15% (£13.50) wins."
+        },
+        {
+          "title": "£60 basket + £3.99 delivery: 10% off vs “£15 off over £75”",
+          "input": {
+            "sub": "60",
+            "ship": "3.99",
+            "thr": "",
+            "basis": "unknown",
+            "aKind": "percent",
+            "aAmt": "10",
+            "aMin": "",
+            "bOn": true,
+            "bKind": "fixed",
+            "bAmt": "15",
+            "bMin": "75"
+          },
+          "result": [
+            {
+              "option": "No code",
+              "total": "£63.99",
+              "best": false,
+              "note": null
+            },
+            {
+              "option": "10% off",
+              "total": "£57.99",
+              "best": true,
+              "note": "saves £6.00"
+            },
+            {
+              "option": "£15 off (min. £75)",
+              "total": "—",
+              "best": false,
+              "note": "needs £15.00 more in the basket"
+            }
+          ],
+          "takeaway": "The bigger money-off code doesn’t apply — the basket is £15 short — so the 10% code is the one that works."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this methodology, please cite it as below."
+title: "ProofBasket methodology: discount-code selection and basket total calculators"
+type: dataset
+authors:
+  - name: "ProofBasket"
+url: "https://proofbasket.com"
+repository-code: "https://github.com/ProofBasket/open-data"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-18"
+keywords:
+  - discount codes
+  - coupons
+  - free delivery threshold
+  - basket calculator
+  - methodology
