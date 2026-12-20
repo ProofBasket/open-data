@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-12-20
+
+- A minimum written as "orders $50 and up" (or "& up") is now read as a $50 minimum spend.
+
 ## 1.1.0 — 2026-12-20
 
 - Added the rules for occasion pages (section 3.1): which stores and offers a Valentine's Day page shows, and when it is
