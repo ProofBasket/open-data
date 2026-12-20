@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-20
+
+- Added the rules for occasion pages (section 3.1): which stores and offers a Valentine's Day page shows, and when it is
+  open to search engines.
+
 ## 1.0.1 — 2026-12-18
 
 - Every calculator and the offer-ordering section now link to the live pages on proofbasket.com (UK and US).

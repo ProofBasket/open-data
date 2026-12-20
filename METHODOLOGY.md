@@ -71,6 +71,20 @@ Ties are broken by the newer offer first, then a stable identifier, so the order
 A visitor can switch the first card between *First order*, *Returning* and *Not sure*; offers for the other group
 are listed separately rather than hidden.
 
+### 3.1 Occasion pages (Valentine's Day)
+
+Live: [UK](https://proofbasket.com/en/gb/deals/valentines/)
+
+| Rule | Value |
+|---|---|
+| Stores | only stores reviewed as selling gifts (flowers, jewellery, perfume, cufflinks, fashion) |
+| Offers | the store's end date is 14 February or later, or the store gave no end date (then the page says so) |
+| Left out | offers named for another occasion (Christmas, weddings, Mother's Day …) |
+| Offer shown for a store | the first one by the order in section 3 |
+| Order of stores | stores with a code first, then by gift type and name |
+| Delivery by the day | only the store's own words; otherwise "not given" |
+| Open to search engines | 15 December – 14 February, with at least 5 such stores |
+
 ## 4. Basket calculators
 
 The calculators answer one question: **what will I actually pay for this basket?**
