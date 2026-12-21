@@ -32,7 +32,7 @@ Conditions are read from the offer's own text (title, description, terms):
 | Condition | How it is read |
 |---|---|
 | Discount | a percentage ("20% off"), a fixed amount ("£10 off"), free delivery, or "up to X%" |
-| Minimum spend | "on orders over £50", "min. spend $75", "orders $50 and up" |
+| Minimum spend | "on orders over £50", "min. spend $75", "orders $50 and up", "orders $15 get $3 off" |
 | Who can use it | new customers only / all customers / not stated |
 | Scope | whole store, a category, or specific products |
 | Sale items | excluded or not stated |
@@ -85,6 +85,14 @@ Live: [UK](https://proofbasket.com/en/gb/deals/valentines/)
 | Delivery by the day | only the store's own words; otherwise "not given" |
 | Open to search engines | 15 December – 14 February, with at least 5 such stores |
 
+### 3.2 First-order codes on category pages
+
+Live example: [US home & garden](https://proofbasket.com/en/us/deals/home/)
+
+Only offers the store itself limits to new customers, with a stated percentage or money amount (no trials or data
+boosts). One per store, chosen by the order in section 3; listed by percentage, then store name. The block appears
+when at least 3 stores in the category have one. "Email sign-up needed" is shown when the offer says so.
+
 ## 4. Basket calculators
 
 The calculators answer one question: **what will I actually pay for this basket?**
@@ -108,8 +116,12 @@ options apply, which may apply, and which do not (and why), plus the no-code tot
 
 Live: [UK](https://proofbasket.com/en/gb/tools/code-or-free-delivery/) · [US](https://proofbasket.com/en/us/tools/code-or-free-delivery/)
 
-A free-delivery offer is worth exactly the delivery fee it removes. On a small basket it often beats a percentage
-code; on a larger basket the percentage wins. When the store's own free-delivery minimum is checked **after** the
+A free-delivery offer is worth exactly the delivery fee it removes, so against a percentage code:
+
+`break-even basket = delivery fee ÷ percentage` — £4.99 ÷ 10% = **£49.90**
+
+Below it free delivery saves more; above it the code does. This assumes delivery is still charged on that basket and
+the code has no minimum spend. When the store's own free-delivery minimum is checked **after** the
 discount, a code can drop the basket under that minimum and bring the delivery fee back.
 
 ### 4.3 Free-delivery threshold

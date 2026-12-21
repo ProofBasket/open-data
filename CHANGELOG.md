@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-21
+
+- Code or free delivery: the break-even formula (delivery fee ÷ percentage) is stated, with an example.
+- Added the rule for first-order codes on category pages (section 3.2).
+- "Orders $15 get $3 off" is read as a $15 minimum spend.
+
 ## 1.1.1 — 2026-12-20
 
 - A minimum written as "orders $50 and up" (or "& up") is now read as a $50 minimum spend.
