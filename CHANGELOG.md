@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-28
+
+- "Up to 50% off" is no longer shortened to "50% off" when the feed repeats the number without "up to".
+- Amounts written as "40€" are read; a store that sells in euro everywhere keeps its euro amounts.
+- "$2 off for <model name>" counts as an offer on one product, so it no longer leads the store's list.
+- A store page without codes says so in its title; "ends today / tomorrow" follows the calendar (UTC); "New" means the
+  offer itself is new, not only our reading of it.
+
 ## 1.2.0 — 2026-12-21
 
 - Code or free delivery: the break-even formula (delivery fee ÷ percentage) is stated, with an example.

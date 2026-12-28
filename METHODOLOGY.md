@@ -31,10 +31,10 @@ Conditions are read from the offer's own text (title, description, terms):
 
 | Condition | How it is read |
 |---|---|
-| Discount | a percentage ("20% off"), a fixed amount ("£10 off"), free delivery, or "up to X%" |
-| Minimum spend | "on orders over £50", "min. spend $75", "orders $50 and up", "orders $15 get $3 off" |
+| Discount | a percentage ("20% off"), a fixed amount ("£10 off"), free delivery, or "up to X%" (kept as "up to" even when the feed also gives a bare "50%") |
+| Minimum spend | "on orders over £50", "min. spend $75", "orders $50 and up", "orders $15 get $3 off", "for order over 500€" |
 | Who can use it | new customers only / all customers / not stated |
-| Scope | whole store, a category, or specific products |
+| Scope | whole store, a category, or specific products (including "$2 off for <model name>") |
 | Sale items | excluded or not stated |
 
 Rules that keep this honest:
